@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Chat - Task 2</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1><i class="fas fa-comments"></i> ChatApp</h1>
+                <p class="subtitle">Real-Time Chat Application</p>
+                <div class="task-badge">Internship Task 2: Chat Application</div>
+            </div>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i>
+                        Your Name
+                    </label>
+                    <input type="text" id="username" placeholder="Enter your display name" autocomplete="off" maxlength="20">
+                    <small>Minimum 3 characters</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="roomSelect">
+                        <i class="fas fa-hashtag"></i>
+                        Chat Room
+                    </label>
+                    <select id="roomSelect">
+                        <option value="General">General Chat</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Gaming">Gaming</option>
+                        <option value="Music">Music</option>
+                        <option value="Random">Random</option>
+                    </select>
+                </div>
+                
+                <button id="joinBtn" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Join Chat
+                </button>
+                
+                <div class="features">
+                    <h3><i class="fas fa-star"></i> Features</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Real-time messaging</li>
+                        <li><i class="fas fa-check"></i> Multiple chat rooms</li>
+                        <li><i class="fas fa-check"></i> Typing indicators</li>
+                        <li><i class="fas fa-check"></i> Online users list</li>
+                        <li><i class="fas fa-check"></i> Message history</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Interface -->
+    <div id="chatScreen" class="chat-screen" style="display: none;">
+        <div class="chat-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2><i class="fas fa-comments"></i> ChatApp</h2>
+                    <div class="user-info" id="userInfo">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <h3 id="currentUser">Guest</h3>
+                            <span class="user-status online">Online</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="room-section">
+                    <h4><i class="fas fa-hashtag"></i> Rooms</h4>
+                    <div class="room-list" id="roomList"></div>
+                </div>
+                
+                <div class="users-section">
+                    <div class="users-header">
+                        <h4><i class="fas fa-users"></i> Online Users</h4>
+                        <span class="user-count" id="userCount">0</span>
+                    </div>
+                    <div class="users-list" id="usersList"></div>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <div class="connection-status">
+                        <span class="status-dot connected"></span>
+                        <span>Connected</span>
+                    </div>
+                    <button id="leaveBtn" class="btn btn-small">
+                        <i class="fas fa-sign-out-alt"></i> Leave
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Main Chat Area -->
+            <div class="main-chat">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="room-info">
+                        <h2 id="roomTitle">General Chat</h2>
+                        <p id="roomDescription">General discussions</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <i class="fas fa-pencil-alt"></i>
+                            <span id="typingUser"></span> is typing...
+                        </div>
+                        <div class="message-count" id="messageCount">
+                            <i class="fas fa-envelope"></i>
+                            <span>0</span> messages
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Messages Container -->
+                <div class="messages-container" id="messagesContainer">
+                    <div class="welcome-message">
+                        <i class="fas fa-comment-dots"></i>
+                        <h3>Welcome to the chat!</h3>
+                        <p>Start a conversation with others in real-time.</p>
+                    </div>
+                </div>
+                
+                <!-- Message Input -->
+                <div class="message-input">
+                    <div class="input-group">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Type your message..." 
+                            rows="1"
+                            maxlength="500"
+                        ></textarea>
+                        <button id="sendBtn" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
+                    </div>
+                    <div class="input-footer">
+                        <span class="hint">
+                            <i class="fas fa-keyboard"></i>
+                            Press Enter to send, Shift+Enter for new line
+                        </span>
+                        <span class="char-count" id="charCount">0/500</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
